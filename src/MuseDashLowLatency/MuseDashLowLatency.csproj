@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MuseDashLowLatency</AssemblyName>
+    <RootNamespace>MuseDashLowLatency</RootNamespace>
+    <Version>1.0.0</Version>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>CA1416</NoWarn>
+    <!-- ビルドには MelonLoader を一度起動して生成された Il2Cpp アセンブリが必要。
+         別の場所にゲームがある場合: dotnet build -p:GameDir="D:\SteamLibrary\steamapps\common\Muse Dash" -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Muse Dash</GameDir>
+    <MLDir>$(GameDir)\MelonLoader\net6</MLDir>
+    <Il2CppDir>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Asio" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/vorbis_setups.bin" LogicalName="MuseDashLowLatency.vorbis_setups.bin" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MLDir)\MelonLoader.dll" Private="false" />
+    <Reference Include="$(MLDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\Assembly-CSharp.dll" Private="false" />
+  </ItemGroup>
+
+</Project>
