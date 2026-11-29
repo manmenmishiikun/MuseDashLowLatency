@@ -202,8 +202,8 @@ namespace MuseDashLowLatency
                 // 共有ミキサー部分は、WASAPI モードなら自分の経路と同等以上、ASIO なら一般的な値 (約 20ms) とみなす。
                 double windows = _out.BypassesWindowsMixer ? 20.0 : Math.Max(mine, 10.0);
                 double vanilla = unityBuf + windows;
-                Log.Msg($"[latency] 音が出るまでの遅れ (推定): バニラ 約 {vanilla:F0}ms → このモッド 約 {mine:F0}ms " +
-                        $"(約 {vanilla - mine:F0}ms 短縮。入力・画面の遅れは含まない)");
+                Log.Msg($"[latency] 音が出るまでの遅延 (推定): バニラ 約 {vanilla:F0}ms → このモッド 約 {mine:F0}ms " +
+                        $"(約 {vanilla - mine:F0}ms 短縮。入力・画面の遅延は含まない)");
             }
             catch { }
         }
@@ -765,7 +765,7 @@ namespace MuseDashLowLatency
         }
 
         // ゲームは起動直後に Unity の音声バッファを 384 に設定し直す。既定 (0) では触らない。
-        // -1 (opt-in) ならボイス等の遅れを少し減らすため小さくする (サンプルレートに応じて約 20ms 以上)。
+        // -1 (opt-in) ならボイス等の遅延を少し減らすため小さくする (サンプルレートに応じて約 20ms 以上)。
         // ただし 256 でも環境の状態次第で Unity の処理が間に合わず音が濁る/遅くなる例があったため、既定にはしない。
         [HarmonyPatch(typeof(AudioSettings), nameof(AudioSettings.Reset))]
         private static class Patch_AudioReset

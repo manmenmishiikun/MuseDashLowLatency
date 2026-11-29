@@ -47,7 +47,7 @@ All lines are prefixed with `[MuseDashLowLatency]`.
 | `[output] 高速モード: WASAPI 共有 ... 周期 Nf (X ms, 低遅延周期)` | "High-speed mode": WASAPI started with a low-latency period (IAudioClient3) |
 | `[output] 通常モード: WASAPI 共有 ... このデバイスは低遅延周期に非対応のため通常モード` | "Normal mode": the driver only supports the normal 10ms period. It still works; latency is about 22ms |
 | `[output] ASIOモード: "name" ... バッファ ... 出力遅延 ...` | "ASIO mode" started |
-| `[latency] 音が出るまでの遅れ (推定): バニラ 約 A ms → このモッド 約 B ms` | estimated output latency |
+| `[latency] 音が出るまでの遅延 (推定): バニラ 約 A ms → このモッド 約 B ms` | estimated output latency |
 | `[unity] 音声バッファ 384 → 256` | Unity DSP buffer reduced (only when `UnityDspBufferSize` is not `0`; affects voices/UI only) |
 | `[song] 低遅延再生に切り替え` | the mod took over BGM and hitsounds for this song |
 | `[sync] ゲーム時計と BGM の関係を固定: C ms (BGM 速度比 r, 追従値との差 d ms)` | sync locked. `r` should be about 1.000 and `\|d\|` a few ms |
