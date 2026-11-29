@@ -11,7 +11,7 @@ namespace MuseDashLowLatency
         Mixer Mixer { get; }
         /// <summary>ログ用の説明 (デバイス名・バッファなど)。</summary>
         string Description { get; }
-        /// <summary>このモッドの経路の推定出力遅延 (ms)。</summary>
+        /// <summary>このmodの経路の推定出力遅延 (ms)。</summary>
         double LatencyMs { get; }
         /// <summary>Windows の共有ミキサーを通らないか (ASIO = true)。</summary>
         bool BypassesWindowsMixer { get; }

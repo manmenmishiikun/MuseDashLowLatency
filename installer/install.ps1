@@ -25,7 +25,7 @@ function Fail([string]$msg) {
 Say "=============================================" Cyan
 Say "  MuseDashLowLatency  インストーラー" Cyan
 Say "=============================================" Cyan
-Say "非公式のモッドです。利用は自己責任でお願いします。"
+Say "非公式のmodです。利用は自己責任でお願いします。"
 Say ""
 
 # ---------- 1. ゲームの場所を探す ----------
@@ -82,7 +82,7 @@ if ($hasMelon) {
     }
 } else {
     Say ""
-    Say "モッドを動かすための土台「MelonLoader」が入っていません。" Yellow
+    Say "modを動かすための土台「MelonLoader」が入っていません。" Yellow
     Say "公式配布 (GitHub: LavaGang/MelonLoader) から v$MelonVersion を自動でダウンロードして入れます。"
     if (-not (Ask "MelonLoader を入れますか?" $true)) { Fail "MelonLoader が必要です。" }
     $zip = Join-Path $env:TEMP "MelonLoader.x64.$MelonVersion.zip"
@@ -97,7 +97,7 @@ if ($hasMelon) {
     Say "MelonLoader $MelonVersion を入れました。" Green
 }
 
-# ---------- 4. モッド本体のコピー ----------
+# ---------- 4. mod本体のコピー ----------
 $files = @(
     @{ src = "Mods\MuseDashLowLatency.dll"; dst = "Mods" },
     @{ src = "UserLibs\NAudio.Core.dll"; dst = "UserLibs" },
@@ -118,7 +118,7 @@ try {
         Unblock-File (Join-Path $d (Split-Path $s -Leaf)) -ErrorAction SilentlyContinue
     }
 } catch { Fail "ファイルのコピーに失敗しました: $($_.Exception.Message)" }
-Say "モッドをコピーしました。" Green
+Say "modをコピーしました。" Green
 
 # ---------- 5. 出力方式 (ASIO を使うか) ----------
 function Set-Pref([string]$cfg, [hashtable]$values) {

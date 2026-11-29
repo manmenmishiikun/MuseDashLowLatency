@@ -127,7 +127,7 @@ Muse Dash のフォルダは、Steam でゲームを右クリック →「管理
 
 ```
 [MuseDashLowLatency] [output] 通常モード: WASAPI 共有 48000Hz 2ch float, 周期 480f (10.00ms ...)
-[MuseDashLowLatency] [latency] 音が出るまでの遅延 (推定): バニラ 約 54ms → このモッド 約 22ms (約 32ms 短縮 ...)
+[MuseDashLowLatency] [latency] 音が出るまでの遅延 (推定): バニラ 約 54ms → このmod 約 22ms (約 32ms 短縮 ...)
 ```
 
 - 1 行目の `[output]` の後ろに、いまのモード（`通常モード` ／ `高速モード` ／ `ASIOモード`）が表示されます

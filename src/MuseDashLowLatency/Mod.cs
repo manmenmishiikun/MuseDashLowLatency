@@ -132,7 +132,7 @@ namespace MuseDashLowLatency
             }
             catch (Exception e)
             {
-                Log.Error("ゲームの内部が想定と違うため (ゲームの更新?)、このモッドは無効になります。ゲームは通常どおり動作します: " + e.Message);
+                Log.Error("ゲームの内部が想定と違うため (ゲームの更新?)、このmodは無効になります。ゲームは通常どおり動作します: " + e.Message);
                 try { HarmonyInstance.UnpatchSelf(); } catch { }
                 return false;
             }
@@ -173,7 +173,7 @@ namespace MuseDashLowLatency
                 try { _out = new WasapiOutput(); }
                 catch (Exception e)
                 {
-                    Log.Error("[output] 音声出力を開けませんでした。このセッションではモッドは何もしません (ゲームは通常どおり): " + e.Message);
+                    Log.Error("[output] 音声出力を開けませんでした。このセッションではmodは何もしません (ゲームは通常どおり): " + e.Message);
                     _out = null;
                     return;
                 }
@@ -202,7 +202,7 @@ namespace MuseDashLowLatency
                 // 共有ミキサー部分は、WASAPI モードなら自分の経路と同等以上、ASIO なら一般的な値 (約 20ms) とみなす。
                 double windows = _out.BypassesWindowsMixer ? 20.0 : Math.Max(mine, 10.0);
                 double vanilla = unityBuf + windows;
-                Log.Msg($"[latency] 音が出るまでの遅延 (推定): バニラ 約 {vanilla:F0}ms → このモッド 約 {mine:F0}ms " +
+                Log.Msg($"[latency] 音が出るまでの遅延 (推定): バニラ 約 {vanilla:F0}ms → このmod 約 {mine:F0}ms " +
                         $"(約 {vanilla - mine:F0}ms 短縮。入力・画面の遅延は含まない)");
             }
             catch { }
@@ -219,7 +219,7 @@ namespace MuseDashLowLatency
         {
             if (_disabled) return;
             _disabled = true;
-            Log.Error($"問題が起きたため、このセッション中はモッドを停止してバニラの音に戻します: {why}");
+            Log.Error($"問題が起きたため、このセッション中はmodを停止してバニラの音に戻します: {why}");
             RestoreUnityBgm();
             try { Mix?.StopAll(); } catch { }
             _phase = Phase.Failed;
@@ -475,7 +475,7 @@ namespace MuseDashLowLatency
             if (Math.Abs(dev) > 0.015 && sys - _lastDevLog > 5.0)
             {
                 _lastDevLog = sys;
-                Log.Msg($"[sync] Unity 側の BGM が {dev * 1000:F1}ms ずれています (このモッドの BGM はゲーム時計に合わせたまま)");
+                Log.Msg($"[sync] Unity 側の BGM が {dev * 1000:F1}ms ずれています (このmodの BGM はゲーム時計に合わせたまま)");
             }
             Mix.SetLead(_gameMinusSys - _syncC);
         }
@@ -655,7 +655,7 @@ namespace MuseDashLowLatency
             {
                 _loop = new Loopback();
                 if (_loop.SampleRate != Mix.Rate)
-                    throw new Exception($"Windows 側 {_loop.SampleRate}Hz とこのモッドの出力 {Mix.Rate}Hz が違うため測定できません");
+                    throw new Exception($"Windows 側 {_loop.SampleRate}Hz とこのmodの出力 {Mix.Rate}Hz が違うため測定できません");
                 return true;
             }
             catch (Exception e)
@@ -739,7 +739,7 @@ namespace MuseDashLowLatency
             {
                 try
                 {
-                    // BGM をこのモッドで鳴らしているときだけ、ヒット音もこちらへ (経路を揃えてずれを防ぐ)
+                    // BGM をこのmodで鳴らしているときだけ、ヒット音もこちらへ (経路を揃えてずれを防ぐ)
                     if (!Takeover) return true;
                     if (_attackDepth == 0 && !IsAttackSource(audioSource)) return true;
                     var buf = __instance.m_SfxBuffer;

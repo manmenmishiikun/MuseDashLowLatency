@@ -40,11 +40,11 @@ while (Get-Process -Name "MuseDash" -ErrorAction SilentlyContinue) {
 }
 
 $mod = Join-Path $GameDir "Mods\MuseDashLowLatency.dll"
-if (Test-Path $mod) { Remove-Item $mod -Force; Say "モッドを削除しました。" Green } else { Say "モッドは入っていませんでした。" }
+if (Test-Path $mod) { Remove-Item $mod -Force; Say "modを削除しました。" Green } else { Say "modは入っていませんでした。" }
 
 Say ""
 Say "補助ファイル (UserLibs の NAudio*.dll / NVorbis.dll) も削除しますか?"
-Say "他のモッドが使っている可能性があるので、よく分からなければ残して問題ありません (残しても何も起きません)。"
+Say "他のmodが使っている可能性があるので、よく分からなければ残して問題ありません (残しても何も起きません)。"
 $a = Read-Host "削除する? [y/N]"
 if ($a.Trim().ToLower().StartsWith("y")) {
     foreach ($n in @("NAudio.Core.dll", "NAudio.Asio.dll", "NAudio.Wasapi.dll", "NVorbis.dll")) {
@@ -54,5 +54,5 @@ if ($a.Trim().ToLower().StartsWith("y")) {
     Say "削除しました。" Green
 }
 Say ""
-Say "完了しました。MelonLoader 自体は残っています (他のモッドを使わないなら、"
+Say "完了しました。MelonLoader 自体は残っています (他のmodを使わないなら、"
 Say "ゲームを終了してから、ゲームフォルダの version.dll と MelonLoader フォルダを削除すれば完全に元に戻せます)。"

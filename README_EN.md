@@ -126,7 +126,7 @@ If lines like these appear in the black window shown at startup (the MelonLoader
 
 ```
 [MuseDashLowLatency] [output] 通常モード: WASAPI 共有 48000Hz 2ch float, 周期 480f (10.00ms ...)
-[MuseDashLowLatency] [latency] 音が出るまでの遅延 (推定): バニラ 約 54ms → このモッド 約 22ms (約 32ms 短縮 ...)
+[MuseDashLowLatency] [latency] 音が出るまでの遅延 (推定): バニラ 約 54ms → このmod 約 22ms (約 32ms 短縮 ...)
 ```
 
 - After `[output]`, the first line shows the current mode: `通常モード` (Normal), `高速モード` (High-speed) or `ASIOモード` (ASIO).
