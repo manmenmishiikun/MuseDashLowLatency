@@ -68,7 +68,7 @@ If there are no `[MuseDashLowLatency]` lines at all, the mod is not loaded. Chec
    - In ASIO mode, the ASIO device is probably not the device the user listens on. Switch to `OutputMode = "WASAPI"`, or pick the right device.
    - Generic ASIO drivers (ASIO4ALL, Realtek ASIO) take exclusive control. Recommend WASAPI instead.
 4. **Crackles or dropouts:** in ASIO mode, raise the driver's buffer size in its control panel. Check `最大描画時間` in the log; the mod's own render is usually well under 1ms.
-5. **Hits feel early or late:** have the user re-calibrate the in-game offset. Audio arrives about 30–45ms earlier than vanilla, so the offset normally moves in the **negative** direction. Use the `[latency]` log line as a starting point.
+5. **Hits feel early or late:** have the user set the in-game offset to 0 first, then fine-tune it. The game is designed so that hitsounds line up with the song at 0; the offset players set to compensate for vanilla latency (audio now arrives about 30–45ms earlier) is no longer needed. The `[latency]` log line shows how much latency was removed.
 6. **Volume balance differs from vanilla:** first try `AutoVolumeCalibration = true` and play one song with Windows audio enhancements off. Otherwise adjust `BgmVolumeScale` / `HitsoundVolumeScale`.
 7. **To uninstall or for a quick A/B test:** set `Enabled = false`, or run `uninstall.bat`.
 

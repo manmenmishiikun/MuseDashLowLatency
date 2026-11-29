@@ -37,8 +37,9 @@ Judgment, scoring and charts are not touched at all. The only thing that changes
 - sounds other than the song (character voices, menu sounds and so on are still played by the game itself)
 
 The effect is roughly the same as switching to lower-latency audio hardware.
-Because audio latency is lower, you will normally need to move your in-game offset in the **negative** direction.
-(For reference, an offset of 0 felt just right on the author's setup in ASIO mode.)
+The game is designed so that hitsounds line up with the song at an offset of 0.
+With the latency gone, the offset you used to compensate for it is no longer needed, so **set the offset to 0 first**, then fine-tune it if something feels off.
+(For reference, 0 felt just right on the author's setup in ASIO mode.)
 
 Mods are not officially supported by the developers of Muse Dash. Use mods at your own risk.
 
@@ -98,9 +99,10 @@ No special hardware is needed. With an audio interface that has an ASIO driver, 
 4. **Launch Muse Dash from Steam as usual.**
    - If MelonLoader was just installed, **the first launch takes a few minutes** (wait while the screen stays black).
    - A black window (the MelonLoader console) opens together with the game. Closing it also closes the game, so leave it open.
-5. **Re-adjust the in-game offset.**
-   - Because audio latency is lower, you will normally move the offset in the **negative** direction.
-   - For reference: on the author's setup (ASIO mode), an offset of 0 felt just right.
+5. **Set the in-game offset to 0 first.**
+   - The game is designed so that hitsounds line up with the song at 0, so 0 is the starting point once the latency is gone.
+   - If something feels off, fine-tune it from there.
+   - For reference: on the author's setup (ASIO mode), 0 felt just right.
 
 That's it. From now on, just launch the game normally and the mod is active.
 
@@ -244,7 +246,7 @@ First, try **restarting the game**. If that doesn't help, see the table below.
 | Problem | Fix |
 |---|---|
 | You just want vanilla back | Run `uninstall.bat`, or set `Enabled = false` |
-| Hits feel early or late | Re-adjust the in-game offset (normally toward negative values) |
+| Hits feel early or late | Set the in-game offset to 0 first, then fine-tune it |
 | No BGM or hitsounds | If you just changed the playback device, leave the song once and it recovers. In ASIO mode, check that the ASIO device is the one you listen on |
 | ASIO feels slower than Normal mode | Lower the buffer in the driver's control panel (about 128–256 samples) |
 | Audio sounds muddy or "stretched" | Check that `UnityDspBufferSize = 0` (the default) |
